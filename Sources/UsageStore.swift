@@ -16,8 +16,9 @@ final class UsageStore: ObservableObject {
 
     /// The endpoint's rate limit is shared with Claude Code itself, so never ask more than once a minute.
     static let minInterval: TimeInterval = 60
-    /// A 429's Retry-After is honored only up to this; an hours-long one would otherwise freeze the numbers until then.
-    static let maxBackoff: TimeInterval = 15 * 60
+    /// A 429's Retry-After is honored up to this. Retrying sooner only earns another 429 on the shared limit,
+    /// but an hours-long one would freeze the numbers until then.
+    static let maxBackoff: TimeInterval = 60 * 60
 
     var onUpdate: (() -> Void)?
 
